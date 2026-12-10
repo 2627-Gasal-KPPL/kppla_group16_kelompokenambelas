@@ -25,8 +25,8 @@ Kedua anggota bekerja sama dalam menyusun Plan dan PPT presentasi. Pengujian jug
 |---------|---------|-----------|-------|
 | Rabu, 9 Desember 2026 | Perencanaan dan Analisis Kebutuhan | Menentukan aplikasi yang akan dikembangkan, menyusun rencana proyek, mengidentifikasi kebutuhan sistem, dan menentukan use case. | `01_plan.md`, `02_requirements.md`, `03_use_case/` |
 | Kamis, 10 Desember 2026 | Perancangan Sistem | Merancang perintah, aturan pengelolaan data, format pesan, format penyimpanan data, dan struktur kode program. | `04_design.md` |
-| Jumat, 11 Desember 2026 | Implementasi | Mengembangkan fitur utama aplikasi, meliputi penambahan, penampilan, pencarian, pengubahan, dan penghapusan data. | `src/contacts.py` |
+| Jumat, 11 Desember 2026 | Implementasi | Mengembangkan fitur utama aplikasi, meliputi penambahan, penampilan, pencarian, pengubahan, dan penghapusan data. | `.gitignore`, `src/contacts.py` |
 | Sabtu, 12 Desember 2026 | Integrasi dan Penyelesaian Implementasi | Mengintegrasikan seluruh fitur, memeriksa validasi input, serta menyusun dokumentasi penggunaan aplikasi. | `src/contacts.py`, `README.md` |
-| Minggu, 13 Desember 2026 | Pengujian dan Persiapan Presentasi | Menyusun dan menjalankan pengujian, memperbaiki kesalahan yang ditemukan, serta menyiapkan materi presentasi proyek. | `05_testing.md`, `slides.pdf` |
+| Minggu, 13 Desember 2026 | Pengujian dan Persiapan Presentasi | Menyusun dan menjalankan pengujian, memperbaiki kesalahan yang ditemukan, serta menyiapkan materi presentasi proyek. | `tests/run_tests.py`, `05_testing.md`, `slides.pdf` |
 
 
