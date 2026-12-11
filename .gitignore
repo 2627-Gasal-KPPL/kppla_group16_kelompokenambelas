@@ -1,0 +1,9 @@
+src/contacts.json
+src/contacts.json.bak*
+src/contacts.json.tmp
+
+__pycache__/
+*.py[cod]
+
+.venv/
+venv/
