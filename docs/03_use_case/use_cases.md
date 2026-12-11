@@ -4,99 +4,104 @@
 
 Aktor: **Pengguna**
 
-Format perintah: field dipisah tanda `|`, contoh
-`add Budi Santoso | 08123456789 | budi@email.com`.
+Setiap perintah diketik dalam satu baris. Bagian data dipisah koma, contoh
+`add Ani Wijaya, 08123456789, ani@mail.com`.
 
 ## UC1: Tambah Kontak
 - **Aktor:** Pengguna
 - **Requirement:** R1, R2, R7
 - **Langkah utama:**
-  1. Pengguna mengetik `add <nama> | <nomor> | <email>` (email boleh dikosongkan)
-  2. Aplikasi memeriksa data
+  1. Pengguna mengetik `add <name>, <phone>[, <email>]` (email boleh dikosongkan)
+  2. Aplikasi membuang spasi dan tanda hubung dari telepon, lalu memeriksa data
   3. Aplikasi menyimpan kontak baru ke `contacts.json`
-  4. Aplikasi menampilkan "Kontak <n> ditambahkan: <nama>"
+  4. Aplikasi menampilkan `Contact <n> added: <name>`
 - **Input salah:**
-  - Format kurang lengkap (misalnya hanya `add`) -> "Format: add <nama> | <nomor> | <email>"
-  - Nama kosong -> "Nama tidak boleh kosong"
-  - Nomor bukan 8-15 digit (boleh diawali +) -> "Nomor telepon harus 8-15 digit"
-  - Nomor sudah dimiliki kontak lain -> "Nomor telepon sudah terdaftar"
-  - Email tidak berbentuk nama@domain.ext -> "Format email tidak valid"
+  - Tidak ada koma (misalnya hanya `add`) -> `Usage: add <name>, <phone>[, <email>]`
+  - Nama kosong -> `Name cannot be empty`
+  - Telepon bukan 8-15 digit (boleh diawali +) -> `Invalid phone number`
+  - Telepon sudah dimiliki kontak lain -> `Phone already exists`
+  - Email tidak berbentuk sesuatu@sesuatu.sesuatu -> `Invalid email`
 
 ## UC2: Lihat Daftar Kontak
 - **Aktor:** Pengguna
-- **Requirement:** R3, R7
+- **Requirement:** R3
 - **Langkah utama:**
   1. Pengguna mengetik `list`
-  2. Aplikasi membaca semua kontak
-  3. Aplikasi menampilkan kontak lengkap dengan nomor urut
+  2. Aplikasi menampilkan semua kontak lengkap dengan nomor urut
 - **Kasus khusus:**
-  - Belum ada kontak -> "Belum ada kontak"
+  - Belum ada kontak -> `No contacts yet`
 
 ## UC3: Cari Kontak
 - **Aktor:** Pengguna
 - **Requirement:** R4
 - **Langkah utama:**
-  1. Pengguna mengetik `search <kata>`
-  2. Aplikasi mencari kata itu di nama, nomor telepon, dan email
+  1. Pengguna mengetik `search <word>`
+  2. Aplikasi mencari kata itu di nama, telepon, dan email
   3. Aplikasi menampilkan kontak yang cocok
 - **Input salah:**
-  - Kata kosong -> "Masukkan kata yang dicari"
-  - Tidak ada yang cocok -> "Kontak tidak ditemukan"
+  - Kata kosong -> `Search word cannot be empty`
+  - Tidak ada yang cocok -> `No contacts found`
 
 ## UC4: Ubah Kontak
 - **Aktor:** Pengguna
 - **Requirement:** R5, R2, R7
 - **Langkah utama:**
-  1. Pengguna mengetik `edit <nomor urut> | <nama> | <nomor> | <email>`
-     (field yang dikosongkan tidak diubah)
-  2. Aplikasi memeriksa data baru
+  1. Pengguna mengetik `edit <number> <field> <value>`, dengan field `name`, `phone`, atau `email`
+     (contoh `edit 1 phone 08999888777`)
+  2. Aplikasi memeriksa nomor, field, dan nilai baru dengan aturan yang sama seperti UC1
   3. Aplikasi menyimpan perubahan
-  4. Aplikasi menampilkan "Kontak <n> diubah"
+  4. Aplikasi menampilkan `Contact <n> updated: <field> = <value>`
+- **Alur alternatif (hapus email):**
+  - Pengguna mengetik `edit <number> email -` -> `Contact <n> updated: email removed`
 - **Input salah:**
-  - Nomor urut bukan angka -> "Masukkan nomor urut berupa angka"
-  - Nomor urut tidak ada -> "Kontak tidak ditemukan"
-  - Nomor telepon atau email baru tidak valid -> pesan yang sama seperti UC1
-  - Nomor telepon baru sudah dimiliki kontak lain -> "Nomor telepon sudah terdaftar"
+  - Bagian perintah kurang -> `Usage: edit <number> <field> <value>`
+  - Nomor bukan angka -> `Please enter a number`
+  - Nomor tidak ada (atau 0, atau terlalu besar) -> `Contact not found`
+  - Field bukan name, phone, atau email -> `Field must be name, phone, or email`
+  - Telepon baru tidak valid -> `Invalid phone number`
+  - Telepon baru sudah dimiliki kontak lain -> `Phone already exists`
+  - Email baru tidak valid -> `Invalid email`
 
 ## UC5: Hapus Kontak
 - **Aktor:** Pengguna
 - **Requirement:** R6, R7
 - **Langkah utama:**
-  1. Pengguna mengetik `delete <nomor urut>`
+  1. Pengguna mengetik `delete <number>`
   2. Aplikasi menghapus kontak itu dan menyimpan perubahan
-  3. Aplikasi menampilkan "Kontak <n> dihapus"
+  3. Aplikasi menampilkan `Contact <n> deleted: <name>`
 - **Input salah:**
-  - Nomor urut bukan angka -> "Masukkan nomor urut berupa angka"
-  - Nomor urut tidak ada -> "Kontak tidak ditemukan"
+  - Nomor kosong atau bukan angka -> `Please enter a number`
+  - Nomor tidak ada (atau 0, atau terlalu besar) -> `Contact not found`
 
 ## UC6: Lihat Bantuan
 - **Aktor:** Pengguna
 - **Requirement:** R8
 - **Langkah utama:**
   1. Pengguna mengetik `help`
-  2. Aplikasi menampilkan daftar semua perintah beserta contohnya
+  2. Aplikasi menampilkan semua perintah beserta contohnya
 - **Input salah:**
-  - Perintah tidak dikenal (misalnya `hello`) -> "Perintah tidak dikenal. Ketik help untuk melihat daftar perintah"
+  - Perintah tidak dikenal (misalnya `hello`) -> `Unknown command: hello. Type 'help' to see all commands`
+  - Baris kosong -> `Please type a command (type 'help' to see all commands)`
 
 ## UC7: Tutup Aplikasi
 - **Aktor:** Pengguna
-- **Requirement:** R7
+- **Requirement:** R7, R8
 - **Langkah utama:**
   1. Pengguna mengetik `exit`
-  2. Aplikasi mencoba menyimpan semua kontak ke `contacts.json`
-  3. Aplikasi menampilkan "Sampai jumpa!" lalu menutup
+  2. Aplikasi menyimpan semua kontak ke `contacts.json`
+  3. Aplikasi menampilkan `Bye!` lalu menutup
 - **Kasus khusus:**
-  - Pengguna menutup dengan Ctrl+D tanpa mengetik `exit` -> aplikasi tetap menyimpan kontak, menampilkan "Sampai jumpa!", lalu menutup
-  - File tidak bisa disimpan -> aplikasi menampilkan "Peringatan: kontak gagal disimpan ke file", lalu "Sampai jumpa!" dan menutup (aplikasi tidak mengulang penyimpanan)
+  - Pengguna menutup dengan Ctrl+D tanpa mengetik `exit` -> aplikasi tetap menyimpan kontak, menampilkan `Bye!`, lalu menutup
+  - File tidak bisa disimpan -> aplikasi menampilkan `Warning: could not save contacts to file`, lalu `Bye!` dan menutup (penyimpanan tidak diulang)
 
 ## Hubungan Use Case dan Requirement
 
 | Use Case | Requirement |
 |----------|-------------|
 | UC1 Tambah Kontak | R1, R2, R7 |
-| UC2 Lihat Daftar Kontak | R3, R7 |
+| UC2 Lihat Daftar Kontak | R3 |
 | UC3 Cari Kontak | R4 |
 | UC4 Ubah Kontak | R5, R2, R7 |
 | UC5 Hapus Kontak | R6, R7 |
 | UC6 Lihat Bantuan | R8 |
-| UC7 Tutup Aplikasi | R7 |
+| UC7 Tutup Aplikasi | R7, R8 |
