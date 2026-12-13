@@ -78,7 +78,7 @@ Setiap perintah diketik dalam satu baris. Bagian data dipisah koma, contoh
 - **Requirement:** R8
 - **Langkah utama:**
   1. Pengguna mengetik `help`
-  2. Aplikasi menampilkan semua perintah beserta contohnya
+  2. Aplikasi menampilkan semua perintah beserta contoh penggunaan untuk perintah yang membutuhkan argumen
 - **Input salah:**
   - Perintah tidak dikenal (misalnya `hello`) -> `Unknown command: hello. Type 'help' to see all commands`
   - Baris kosong -> `Please type a command (type 'help' to see all commands)`
@@ -91,7 +91,7 @@ Setiap perintah diketik dalam satu baris. Bagian data dipisah koma, contoh
   2. Aplikasi menyimpan semua kontak ke `contacts.json`
   3. Aplikasi menampilkan `Bye!` lalu menutup
 - **Kasus khusus:**
-  - Pengguna menutup dengan Ctrl+D tanpa mengetik `exit` -> aplikasi tetap menyimpan kontak, menampilkan `Bye!`, lalu menutup
+  - Pengguna menutup aplikasi melalui EOF (Ctrl+D pada Linux/macOS atau Ctrl+Z kemudian Enter pada Windows), atau Ctrl+C saat memasukkan perintah -> aplikasi tetap menyimpan kontak, menampilkan `Bye!`, lalu menutup
   - File tidak bisa disimpan -> aplikasi menampilkan `Warning: could not save contacts to file`, lalu `Bye!` dan menutup (penyimpanan tidak diulang)
 
 ## Hubungan Use Case dan Requirement
